@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Espace Hermès – Guide Magazine Pro (Intranet)</title>
+  <style>
+    /* Magazine Pro — Clean, readable, professional */
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#6b7280; --accent:#0b5ed7; --accent-2:#0b76d7;
+      --success:#0ea05b; --danger:#e11d48; --soft:#0f1724; --radius:12px; --maxw:1100px;
+      --gap:18px; --glass: rgba(11,94,215,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;color:var(--soft);background:var(--bg);-webkit-font-smoothing:antialiased}
+
+    .page-wrap{max-width:var(--maxw);margin:28px auto;padding:20px}
+
+    header.topbar{display:flex;align-items:center;gap:16px}
+    .logo{width:58px;height:58px;border-radius:8px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:20px}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    /* layout */
+    .layout{display:grid;grid-template-columns:260px 1fr 300px;gap:var(--gap);margin-top:18px}
+    @media(max-width:1024px){.layout{grid-template-columns:1fr;}}
+
+    /* left nav */
+    nav.side{position:sticky;top:20px;height:fit-content;padding:16px;background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+    .search{display:flex;gap:8px;margin-bottom:12px}
+    .search input{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8}
+    .toc{display:flex;flex-direction:column;gap:8px}
+    .toc button{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;border:1px solid transparent;background:transparent;text-align:left;cursor:pointer}
+    .toc button.active{background:linear-gradient(90deg,rgba(11,94,215,0.06),rgba(11,118,215,0.02));border-color:rgba(11,94,215,0.12)}
+    .toc .title{font-weight:600}
+    .toc .sub{font-size:13px;color:var(--muted)}
+
+    /* center content */
+    .content{background:transparent}
+    .content-top{position:sticky;top:20px;z-index:10;background:transparent;padding-bottom:12px}
+    .guide-title{display:flex;align-items:center;gap:12px}
+    .guide-title .label{background:var(--glass);padding:6px 10px;border-radius:8px;font-weight:700;color:var(--accent)}
+    .guide-title h2{margin:0;font-size:18px}
+    .meta-line{color:var(--muted);font-size:13px}
+
+    .panel{margin-top:12px;padding:20px;background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(15,23,36,0.04)}
+
+    /* page sections (animated) */
+    section.section{opacity:0;transform:translateY(12px);transition:opacity .42s ease,transform .42s ease;padding:14px 0;border-bottom:1px solid #f1f5f9}
+    section.section.visible{opacity:1;transform:none}
+    section.section h3{margin:0 0 8px 0;font-size:16px}
+    .kb{font-family:monospace;background:#f3f6fb;padding:6px 8px;border-radius:6px;font-size:13px}
+    .note{background:#fff8e6;padding:12px;border-left:4px solid #ffd166;border-radius:8px;margin:8px 0}
+    .alert{background:#fff0f1;padding:12px;border-left:4px solid var(--danger);border-radius:8px;margin:8px 0}
+
+    /* right column */
+    aside.resources{position:sticky;top:20px;padding:16px;background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(15,23,36,0.04)}
+    .resources .block{margin-bottom:12px}
+    .video-sample{height:140px;border-radius:8px;background:linear-gradient(180deg,#eef2ff,#ffffff);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700}
+    .contact-small{font-size:14px}
+
+    footer.foot{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    a{color:var(--accent)}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none}
+
+    /* smooth scroll and highlight for anchor links */
+    html{scroll-behavior:smooth}
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="topbar">
+      <div class="logo">H</div>
+      <div>
+        <h1>Espace Hermès – Guide interactif</h1>
+        <div class="subtitle">Canal Remote Banking — documentation et procédures</div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <a href="#" class="btn">Contacter support</a>
+        <div class="muted">Dernière MAJ : 4 octobre 2025</div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- LEFT NAV -->
+      <nav class="side" aria-label="Table des matières">
+        <div class="search">
+          <input id="globalSearch" placeholder="Rechercher le guide..." aria-label="Rechercher" />
+          <button id="clearSearch" class="kb">X</button>
+        </div>
+
+        <div class="toc" id="tocList">
+          <button class="toc-item" data-target="governance"><div class="title">1 — Gouvernance</div><div class="sub">Qui fait quoi</div></button>
+          <button class="toc-item" data-target="connexion"><div class="title">2 — Connexion</div><div class="sub">Accès & étapes</div></button>
+          <button class="toc-item" data-target="modes"><div class="title">3 — Modes de campagne</div><div class="sub">Individuel / Collectif</div></button>
+          <button class="toc-item" data-target="lecture"><div class="title">4 — Lecture fiche</div><div class="sub">Alerte & segmentation</div></button>
+          <button class="toc-item" data-target="scripts"><div class="title">5 — Bibliothèque des entretiens</div><div class="sub">Scripts & posture</div></button>
+          <button class="toc-item" data-target="qualification"><div class="title">6 — Qualification</div><div class="sub">Statuts & reporting</div></button>
+          <button class="toc-item" data-target="faq"><div class="title">7 — FAQ</div><div class="sub">Questions fréquentes</div></button>
+          <button class="toc-item" data-target="stuck"><div class="title">🆘 Je suis bloqué</div><div class="sub">Auto-diagnostic</div></button>
+        </div>
+
+        <div style="margin-top:12px" class="muted">Support technique</div>
+        <div style="font-weight:700;margin-top:6px">EM -- CASABLANCA IRS BMCI INCIDENTS HERCULE</div>
+        <div style="margin-top:10px" class="muted">Responsable animation</div>
+        <div style="font-weight:700">Ghizlan Benababo</div>
+        <div class="muted">ghizlan.benababou@bnpparibas.com • 06 60 39 64 84</div>
+      </nav>
+
+      <!-- CENTER CONTENT -->
+      <main class="content">
+        <div class="content-top">
+          <div class="guide-title">
+            <div class="label">Guide</div>
+            <h2>Guide d'utilisation — Hermès (Remote Banking)</h2>
+          </div>
+          <div class="meta-line">Ce guide accompagne les collaborateurs, étape par étape, de la connexion à la qualification des fiches.</div>
+        </div>
+
+        <div class="panel" id="mainPanel">
+          <section id="governance" class="section">
+            <h3>🔹 Rubrique 1 - Gouvernance du dispositif Remote Banking</h3>
+            <p><strong>Qui fait quoi ?</strong></p>
+            <p><strong>Responsable de l'animation Remote :</strong> Ghizlan Benababo — <a href="mailto:ghizlan.benababou@bnpparibas.com">ghizlan.benababou@bnpparibas.com</a> — ☎️ 06 60 39 64 84</p>
+            <p>Support technique : <strong>EM -- CASABLANCA IRS BMCI INCIDENTS HERCULE</strong></p>
+          </section>
+
+          <section id="connexion" class="section">
+            <h3>🔹 Rubrique 2 – Connexion à Hermès</h3>
+            <p><strong>Prérequis :</strong></p>
+            <ul>
+              <li>Connexion Internet active</li>
+              <li>Accès au réseau sécurisé de l'entreprise</li>
+              <li>Identifiants Hermès personnalisés</li>
+            </ul>
+            <p><strong>Étapes :</strong></p>
+            <ol>
+              <li>Ouvrir le navigateur (Google Chrome recommandé)</li>
+              <li>Accéder à l'URL Hermès : Lanceur - Tableau de bord - VOCALCOM Hermes360</li>
+              <li>Cliquer sur l'onglet Option puis saisir votre numéro de téléphone dans la case “Station”</li>
+              <li>Cliquer sur Workspace puis <strong>Bureau d'agent</strong> pour valider la connexion</li>
+            </ol>
+            <div class="note">🟠 Astuce : si un message d'erreur apparaît, vérifiez VPN et identifiants avant de contacter le support.</div>
+          </section>
+
+          <section id="modes" class="section">
+            <h3>🔹 Rubrique 3 – Mode de gestion des campagnes commerciales</h3>
+            <p>Deux modes de traitement sont proposés sur Hermès :</p>
+            <p><strong>Mode individuel :</strong> Le collaborateur traite le portefeuille de son agence — <em>Campagnes :</em> OC Package, OC Visa 3 fois, OC Assurance</p>
+            <p><strong>Mode collectif :</strong> Le collaborateur traite le portefeuille du groupe d'agences — <em>Campagnes :</em> Crédit consommation, OC Domiciliation de salaire, Bilan de relation</p>
+          </section>
+
+          <section id="lecture" class="section">
+            <h3>🔹 Rubrique 4 – Lecture de la fiche client</h3>
+            <p>Avant chaque appel, il est essentiel de :</p>
+            <ul>
+              <li>Lire les alertes commerciales remontées dans la fiche</li>
+              <li>Analyser les informations client (profil, produits, historique…)</li>
+              <li>Comprendre la segmentation de la campagne</li>
+            </ul>
+            <p><strong>📌 Toute opportunité proposée (même si refusée) doit être cochée dans Hermès.</strong></p>
+          </section>
+
+          <section id="scripts" class="section">
+            <h3>🔹 Rubrique 5 – Bibliothèque des entretiens téléphoniques</h3>
+            <p>Chaque campagne dispose d'un script adapté. Les scripts sont des supports : <strong>ne pas lire mot à mot</strong>.</p>
+            <p>Phases : Présentation — Découverte — Présentation et validation de l'offre — Recommandation — Clôture de l'échange</p>
+            <details>
+              <summary>Voir les scripts par campagne</summary>
+              <ul>
+                <li>OC Package</li>
+                <li>OC Visa 3x</li>
+                <li>OC Assurance</li>
+                <li>Crédit consommation</li>
+                <li>Domiciliation de salaire</li>
+                <li>Bilan de relation</li>
+              </ul>
+            </details>
+          </section>
+
+          <section id="qualification" class="section">
+            <h3>🔹 Rubrique 6 – Qualification des fiches clients</h3>
+            <p>Indispensable pour :</p>
+            <ul>
+              <li>Valoriser le travail réalisé</li>
+              <li>Permettre un suivi fiable des Opportunités de Contact (OC)</li>
+              <li>Assurer la bonne remontée des données dans le reporting</li>
+            </ul>
+            <p>À faire : sélectionner la bonne qualification dans la liste déroulante et cliquer sur <strong>Attente</strong> pour valider la fiche.</p>
+            <div class="alert">📌 Une fiche non qualifiée = non comptabilisée</div>
+          </section>
+
+          <section id="faq" class="section">
+            <h3>🔹 Rubrique 7 – FAQ</h3>
+            <details>
+              <summary>❓ Je n'arrive pas à me connecter à Hermès</summary>
+              <ul>
+                <li>Vérifiez votre connexion Internet</li>
+                <li>Vérifiez que vous êtes connecté(e) au VPN (si nécessaire)</li>
+                <li>Vérifiez vos identifiants Hermès</li>
+                <li>Contactez le support si le problème persiste</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>❓ Que faire si le client ne répond pas ?</summary>
+              <ul>
+                <li>Sélectionnez la qualification “Injoignable” ou “Répondeur”</li>
+                <li>Validez en cliquant sur “Attente”</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>❓ Puis-je traiter plusieurs campagnes en même temps ?</summary>
+              <p>Oui. Vous êtes libre de sélectionner les campagnes adaptées à votre planning et à vos priorités.</p>
+            </details>
+
+            <details>
+              <summary>❓ Dois-je cocher les produits même en cas de refus client ?</summary>
+              <p>Oui. Tout produit proposé (qu’il soit accepté ou refusé) doit être coché dans Hermès.</p>
+            </details>
+          </section>
+
+          <section id="stuck" class="section">
+            <h3>🆘 En cas de blocage — Auto-diagnostic</h3>
+            <ul>
+              <li>J'ai une connexion Internet stable</li>
+              <li>Je suis connecté(e) au VPN (si nécessaire)</li>
+              <li>Mes identifiants Hermès sont valides</li>
+              <li>J'ai relancé le navigateur / vidé le cache</li>
+            </ul>
+            <p>Si le problème persiste : <strong>EM -- CASABLANCA IRS BMCI INCIDENTS HERCULE</strong> ou <a href="mailto:ghizlan.benababou@bnpparibas.com">ghizlan.benababou@bnpparibas.com</a></p>
+          </section>
+
+        </div>
+
+        <footer class="foot">Page conçue pour favoriser l'autonomie des collaborateurs. Pour intégration SharePoint/WordPress, collez ce HTML dans une web part "Éditeur de code" ou page HTML.</footer>
+      </main>
+
+      <!-- RIGHT RESOURCES -->
+      <aside class="resources">
+        <div class="block video-sample">🎥 Tutoriels (courts) — 1-2 min</div>
+        <div class="block">
+          <div style="font-weight:700">Raccourcis utiles</div>
+          <div class="muted" style="margin-top:8px">Station: saisissez votre numéro • Workspace → Bureau d'agent</div>
+        </div>
+
+        <div class="block">
+          <div style="font-weight:700">Contacts</div>
+          <div class="contact-small muted" style="margin-top:8px">Support : EM -- CASABLANCA IRS BMCI INCIDENTS HERCULE</div>
+          <div style="margin-top:6px">Ghizlan Benababo — <a href="mailto:ghizlan.benababou@bnpparibas.com">ghizlan.benababou@bnpparibas.com</a> • 06 60 39 64 84</div>
+        </div>
+
+        <div class="block">
+          <div style="font-weight:700">Dernière mise à jour</div>
+          <div class="muted" style="margin-top:6px">4 octobre 2025</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Smooth section switching + active state + reveal on scroll
+    const tocButtons = document.querySelectorAll('.toc-item');
+    const sections = document.querySelectorAll('section.section');
+    const mainPanel = document.getElementById('mainPanel');
+
+    // helper: set active button by id
+    function setActive(byId){
+      tocButtons.forEach(b=>b.classList.toggle('active', b.dataset.target===byId));
+    }
+
+    // click handler: scroll to section inside panel
+    tocButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const tgt = document.getElementById(btn.dataset.target);
+        if(!tgt) return;
+        // mark active
+        setActive(btn.dataset.target);
+        // scroll panel to target
+        const top = tgt.offsetTop - mainPanel.offsetTop - 6; // small offset
+        mainPanel.scrollTo({top, behavior:'smooth'});
+        // ensure visible class
+        revealVisible();
+      });
+    });
+
+    // reveal sections when they enter the visible panel area
+    function revealVisible(){
+      const panelTop = mainPanel.scrollTop;
+      const panelBottom = panelTop + mainPanel.clientHeight;
+      sections.forEach(s=>{
+        const sTop = s.offsetTop;
+        const sBottom = sTop + s.clientHeight;
+        const visible = (sTop < panelBottom) && (sBottom > panelTop + 40);
+        s.classList.toggle('visible', visible);
+      });
+    }
+
+    // initial reveal
+    revealVisible();
+    // on scroll
+    mainPanel.addEventListener('scroll', ()=>{
+      revealVisible();
+      // update active based on center of panel
+      const mid = mainPanel.scrollTop + mainPanel.clientHeight/3;
+      let found = null;
+      sections.forEach(s=>{ if(s.offsetTop <= mid) found = s.id; });
+      if(found) setActive(found);
+    });
+
+    // Global search that highlights matching text and jumps to first match
+    const search = document.getElementById('globalSearch');
+    const clear = document.getElementById('clearSearch');
+    let original = {};
+    sections.forEach(s=> original[s.id] = s.innerHTML);
+
+    search.addEventListener('input', ()=>{
+      const q = search.value.trim();
+      // restore
+      sections.forEach(s=> s.innerHTML = original[s.id]);
+      if(!q) return;
+      const rx = new RegExp('('+escapeReg(q)+')','ig');
+      let firstMatch = null;
+      sections.forEach(s=>{
+        const html = original[s.id];
+        if(rx.test(html)){
+          s.innerHTML = html.replace(rx, '<mark>$1</mark>');
+          if(!firstMatch) firstMatch = s;
+        }
+      });
+      if(firstMatch){
+        mainPanel.scrollTo({top: firstMatch.offsetTop - mainPanel.offsetTop - 6, behavior:'smooth'});
+      }
+    });
+    clear.addEventListener('click', ()=>{ search.value=''; search.dispatchEvent(new Event('input')); });
+    function escapeReg(s){ return s.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&'); }
+
+    // ensure first section active on load
+    setTimeout(()=>{ setActive(sections[0].id); }, 200);
+
+    // Accessibility: keyboard navigation for TOC
+    tocButtons.forEach((b,i)=>{ b.setAttribute('tabindex', '0'); b.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') b.click(); }); });
+
+  </script>
+</body>
+</html>
